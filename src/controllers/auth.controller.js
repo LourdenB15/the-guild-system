@@ -1,6 +1,4 @@
 import * as authServices from "../services/auth.services.js";
-import jwt from "jsonwebtoken";
-import { ENV } from "../config/env.js";
 
 export async function register(req, res) {
   const { name, email, password } = req.body ?? {};
@@ -42,10 +40,8 @@ export async function getProfile(req, res) {
   } catch (error) {
     const status = error.status || 500;
     console.error("Error:", error.message);
-    return res
-      .status(400)
-      .json({
-        error: status === 500 ? "Internal server error" : error.message,
-      });
+    return res.status(400).json({
+      error: status === 500 ? "Internal server error" : error.message,
+    });
   }
 }

@@ -2,11 +2,7 @@ import * as authRepository from "../repositories/auth.repositories.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { ENV } from "../config/env.js";
-function badRequest(message) {
-  const error = new Error(message);
-  error.status = 400;
-  return error;
-}
+import { badRequest } from "../utils/error.js";
 
 export async function register(name, email, password) {
   if (!name || !email || !password) {
@@ -58,16 +54,19 @@ export async function login(email, password) {
     throw badRequest("Invalid credentials!");
   }
   const token = jwt.sign({ id: existingUser.id, email }, ENV.JWT_SECRET, {
-    expiresIn: "1m",
+    expiresIn: "1d",
   });
-  return {token};
+  return { token };
 }
 
-export async function getProfile(id){
+export async function getProfile(id) {
   const normalizedUuid = id.trim();
-  const validUuid = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(normalizedUuid);
-  if(!validUuid) {
-    throw badRequest('Invalid credentials!');
+  const validUuid =
+    /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(
+      normalizedUuid,
+    );
+  if (!validUuid) {
+    throw badRequest("Invalid credentials!");
   }
   const user = await authRepository.findUserById(normalizedUuid);
   return user;

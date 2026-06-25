@@ -1,12 +1,12 @@
 import express from "express";
 import { ENV } from "./config/env.js";
 import { pool } from "./config/db.js";
-import authRoutes from "../src/routes/auth.route.js";
+import routes from "./routes/index.route.js";
 
 const app = express();
 
 app.use(express.json());
-app.use("/api/auth", authRoutes);
+app.use("/api", routes);
 
 app.get("/", (req, res) => {
   return res.status(200).json({ message: "ok" });
